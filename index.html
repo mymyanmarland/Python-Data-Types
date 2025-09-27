@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Data Types - မြန်မာလို သင်ခန်းစာ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, 'Myanmar Text', 'Pyidaungsu';
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #4a5568;
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            color: #718096;
+            font-size: 1.3rem;
+        }
+
+        .content {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section h2 {
+            color: #2d3748;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #667eea;
+            position: relative;
+        }
+
+        .section h3 {
+            color: #4a5568;
+            font-size: 1.6rem;
+            margin: 1.5rem 0 1rem 0;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #e6fffa, #f0fff4);
+            border-left: 5px solid #38b2ac;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(56, 178, 172, 0.1);
+        }
+
+        .code-block {
+            background: #1a202c;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 10px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            margin: 1rem 0;
+            overflow-x: auto;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            font-size: 16px;
+        }
+
+        .code-block .comment {
+            color: #68d391;
+        }
+
+        .code-block .string {
+            color: #fbb6ce;
+        }
+
+        .code-block .number {
+            color: #63b3ed;
+        }
+
+        .code-block .keyword {
+            color: #f687b3;
+        }
+
+        .datatype-card {
+            background: linear-gradient(135deg, #ffffff, #f7fafc);
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .datatype-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .datatype-title {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            display: inline-block;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .diagram {
+            background: linear-gradient(135deg, #f7fafc, #edf2f7);
+            border: 2px dashed #cbd5e0;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            margin: 2rem 0;
+            font-family: monospace;
+            font-size: 1rem;
+            line-height: 1.6;
+            white-space: pre-line;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .key-points {
+            background: linear-gradient(135deg, #fff5f5, #fed7d7);
+            border-left: 5px solid #f56565;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 10px;
+        }
+
+        .key-points ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .key-points li {
+            margin: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .key-points li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #f56565;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #fffaf0, #fef5e7);
+            border: 2px solid #ed8936;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+
+        .analogy-box::before {
+            content: "💡";
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: white;
+            padding: 0 10px;
+            font-size: 1.5rem;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .content {
+                padding: 1rem;
+            }
+            
+            .datatype-card {
+                padding: 1rem;
+            }
+
+            .section h2 {
+                font-size: 1.9rem;
+            }
+
+            .section h3 {
+                font-size: 1.4rem;
+            }
+
+            .nav-menu a {
+                font-size: 1rem;
+            }
+        }
+
+        .nav-menu {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            margin: 0 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: background 0.3s ease;
+            display: inline-block;
+            font-size: 1.1rem;
+        }
+
+        .nav-menu a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🐍 Python Data Types</h1>
+            <p>မြန်မာလို အလွယ်ကူဆုံး Python Data Types သင်ခန်းစာ</p>
+        </div>
+
+        <div class="nav-menu">
+            <a href="#intro">မိတ်ဆက်</a>
+            <a href="#basics">အခြေခံများ</a>
+            <a href="#types">Data Types များ</a>
+            <a href="#diagram">ပုံကြမ်း</a>
+        </div>
+
+        <div class="content">
+            <section id="intro" class="section">
+                <h2>🎯 Data Type ဆိုတာဘာလဲ။</h2>
+                
+                <div class="highlight-box">
+                    <p><strong>Programming မှ Data Type ဆိုသည်မှာ</strong> တန်ဖိုး (Value) တစ်ခု၏ အမျိုးအစားကို သတ်မှတ်ဖော်ပြခြင်း ဖြစ်သည်။ ကွန်ပျူတာ သို့မဟုတ် Python Interpreter အနေဖြင့် Variable တစ်ခုအတွင်း သိမ်းဆည်းထားသော Data သည် ကိန်းဂဏန်းလား၊ စာသားလား၊ အမှန်/အမှားလား ဆိုတာကို ခွဲခြားသိရှိနိုင်ရန်အတွက် သတ်မှတ်ထားသော အမျိုးအစားခွဲခြားမှု (Classification) တစ်ခုဖြစ်သည်။</p>
+                </div>
+
+                <h3>📝 ရိုးရှင်းသော ရှင်းလင်းချက်</h3>
+                <p>Data Type ဆိုတာက Variable တစ်ခုထဲမှာ ထည့်ထားတဲ့ အချက်အလက်က ဘာအမျိုးအစားလဲဆိုတာကို Python ကို ပြောပြတဲ့ <strong>"တံဆိပ်"</strong> တစ်ခုပါပဲ။ ဒါဟာ ကိန်းဂဏန်းလား၊ စာလုံးလား၊ အမှန်/အမှားလား၊ ဒါမှမဟုတ် ပစ္စည်းစာရင်းတစ်ခုလားဆိုတာကို ခွဲခြားပေးပါတယ်။</p>
+
+                <div class="analogy-box">
+                    <h3>🏠 လူတိုင်းသိတဲ့အရာနဲ့ နှိုင်းယှဉ်ပြခြင်း</h3>
+                    <p>Python မှ Data Types များကို <strong>"မီးဖိုချောင်သုံး ပစ္စည်းထည့်သည့် ဘူးများ"</strong> နှင့် နှိုင်းယှဉ်နိုင်ပါသည်။</p>
+                    
+                    <p>မီးဖိုချောင်မှာ "သကြား" ဘူး၊ "ဆား" ဘူး၊ "ကော်ဖီမှုန့်" ဘူး၊ "ရေ" ပုလင်း စသည်ဖြင့် ရှိကြပါတယ်။ ဘူးပေါ်က တံဆိပ် (Label) က အထဲမှာ ဘာအမျိုးအစား ပစ္စည်းရှိလဲဆိုတာ ပြောပြနေတာပါ။</p>
+                    
+                    <ul>
+                        <li><strong>"သကြား"</strong> ဘူးထဲက ပစ္စည်းကို လက်ဖက်ရည်ထဲ ခပ်ထည့်လို့ရတယ်၊ ဒါပေမယ့် ဟင်းချက်တဲ့အခါ အများကြီးထည့်လို့မကောင်းဘူး။</li>
+                        <li><strong>"ရေ"</strong> ပုလင်းထဲက အရည်ကို သောက်လို့ရတယ်၊ ဒါပေမယ့် မုန့်လုပ်တဲ့အခါ ဇွန်းနဲ့ ခပ်ထည့်လို့မရဘူး၊ လောင်းထည့်ရတယ်။</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="basics" class="section">
+                <h2>📚 အဓိက မှတ်ရမယ့်အချက်များ</h2>
+                
+                <div class="key-points">
+                    <ul>
+                        <li><strong>Python is Dynamically Typed:</strong> Python မှာ Variable တစ်ခုကို ကြေညာ (Declare) တဲ့အခါ Data Type ကို ကြိုတင်သတ်မှတ်ပေးစရာမလိုပါဘူး။</li>
+                        <li><strong>Type is Associated with Value:</strong> Data Type ဆိုတာ Variable Name မှာ ကပ်နေတာမဟုတ်ဘဲ၊ တန်ဖိုး (Value/Object) မှာ ကပ်နေတာဖြစ်ပါတယ်။</li>
+                        <li><strong>type() Function:</strong> Variable တစ်ခုရဲ့ Data Type ကို စစ်ဆေးချင်ရင် <code>type()</code> ဆိုတဲ့ built-in function ကို သုံးနိုင်ပါတယ်။</li>
+                        <li><strong>Type Casting:</strong> Data Type တစ်ခုကနေ နောက်တစ်ခုကို လိုအပ်သလို ပြောင်းလဲနိုင်ပါတယ်။</li>
+                    </ul>
+                </div>
+
+                <div class="code-block">
+x = 10          <span class="comment"># x ဟာ Integer ဖြစ်ပြီး</span>
+x = "hello"     <span class="comment"># နောက်တစ်ကြောင်းမှာ String အမျိုးအစားကို အလိုအလျောက် ပြောင်းလဲသွားပါတယ်</span>
+print(type(x))  <span class="comment"># &lt;class 'str'&gt;</span>
+                </div>
+            </section>
+
+            <section id="types" class="section">
+                <h2>🔧 Python ၏ အခြေခံ Data Types များ</h2>
+
+                <div class="datatype-card">
+                    <div class="datatype-title">1. Text Type: str (String - စာသား)</div>
+                    
+                    <p><strong>String ဆိုတာ</strong> "Hello World" လို စာလုံး၊ စာကြောင်းများ၊ စာသားများကို ကိုယ်စားပြုပါတယ်။ Single quote (`' '`) သို့မဟုတ် double quote (`" "`) အတွင်းမှာ ရေးသားရပါတယ်။</p>
+                    
+                    <div class="highlight-box">
+                        <strong>🌍 Real World ဥပမာ:</strong> လူမှုကွန်ရက် Application တစ်ခုမှာ User ရဲ့ အမည် (username)၊ မှတ်ချက် (comment)၊ လိပ်စာ (address) တို့ကို သိမ်းဆည်းရန် အသုံးပြုသည်။
+                    </div>
+
+                    <div class="code-block">
+user_name = <span class="string">"Aung Aung Kyaw"</span>
+user_feedback = <span class="string">"This product is excellent!"</span>
+<span class="keyword">print</span>(user_name)
+<span class="keyword">print</span>(<span class="keyword">type</span>(user_feedback))  <span class="comment"># &lt;class 'str'&gt;</span>
+                    </div>
+
+                    <p><strong>⚠️ သိမှတ်ဖွယ်ရာ:</strong> String များသည် <strong>Immutable</strong> ဖြစ်သည်။ ဆိုလိုသည်မှာ တည်ဆောက်ပြီးသား String တစ်ခု၏ အစိတ်အပိုင်းတစ်ခုကို ပြင်လို့မရပါ။</p>
+                </div>
+
+                <div class="datatype-card">
+                    <div class="datatype-title">2. Numeric Type: int (Integer - ကိန်းပြည့်)</div>
+                    
+                    <p><strong>Integer ဆိုတာ</strong> ဒဿမမပါတဲ့ ကိန်းပြည့်တန်ဖိုး (အပေါင်း သို့မဟုတ် အနှုတ်) တွေကို ကိုယ်စားပြုပါတယ်။ ဥပမာ - `-10`, `0`, `25`။</p>
+                    
+                    <div class="highlight-box">
+                        <strong>🌍 Real World ဥပမာ:</strong> E-commerce website တစ်ခုမှာ ရောင်းကုန်ပစ္စည်းတစ်ခုရဲ့ လက်ကျန်အရေအတွက် (stock_quantity) သို့မဟုတ် လူတစ်ယောက်ရဲ့ အသက် (age) ကို သိမ်းဆည်းရန် အသုံးပြုသည်။
+                    </div>
+
+                    <div class="code-block">
+user_age = <span class="number">28</span>
+stock_quantity = <span class="number">150</span>
+remaining_items = stock_quantity - <span class="number">10</span>
+<span class="keyword">print</span>(<span class="string">"Remaining items:"</span>, remaining_items)
+<span class="keyword">print</span>(<span class="keyword">type</span>(user_age))  <span class="comment"># &lt;class 'int'&gt;</span>
+                    </div>
+                </div>
+
+                <div class="datatype-card">
+                    <div class="datatype-title">3. Numeric Type: float (Floating-Point Number - ဒဿမကိန်း)</div>
+                    
+                    <p><strong>Float ဆိုတာ</strong> `3.14` သို့မဟုတ် `-0.01` လိုမျိုး ဒဿမပါတဲ့ ကိန်းဂဏန်း (အပေါင်း သို့မဟုတ် အနှုတ်) တွေကို ကိုယ်စားပြုပါတယ်။</p>
+                    
+                    <div class="highlight-box">
+                        <strong>🌍 Real World ဥပမာ:</strong> Online Store တစ်ခုမှာ ပစ္စည်းတစ်ခုရဲ့ ဈေးနှုန်း (price)၊ ကုန်ပစ္စည်းတစ်ခုရဲ့ အလေးချိန် (weight)၊ သိပ္ပံဆိုင်ရာ တွက်ချက်မှုများ တို့ကို သိမ်းဆည်းရန် အသုံးပြုသည်။
+                    </div>
+
+                    <div class="code-block">
+product_price = <span class="number">25.99</span>  <span class="comment"># $25.99</span>
+product_weight_kg = <span class="number">1.5</span> <span class="comment"># 1.5 kg</span>
+pi_value = <span class="number">3.14159</span>
+<span class="keyword">print</span>(<span class="string">"Price per item:"</span>, product_price)
+<span class="keyword">print</span>(<span class="keyword">type</span>(pi_value))  <span class="comment"># &lt;class 'float'&gt;</span>
+                    </div>
+                </div>
+
+                <div class="datatype-card">
+                    <div class="datatype-title">4. Boolean Type: bool (Boolean - အမှန်/အမှား)</div>
+                    
+                    <p><strong>Boolean မှာ</strong> `True` (အမှန်) နှင့် `False` (အမှား) ဆိုတဲ့ တန်ဖိုးနှစ်မျိုးသာ ရှိပါတယ်။ Program ရဲ့ အီးကို ထိန်းချုပ်တဲ့နေရာ (Control Flow) မှာ အလွန်အရေးပါပါတယ်။</p>
+                    
+                    <div class="highlight-box">
+                        <strong>🌍 Real World ဥပမာ:</strong> User တစ်ယောက်က စနစ်ထဲကို Login ဝင်ထားသလား (is_logged_in)၊ ပစ္စည်းတစ်ခုကို Stock မှာ ရှိသေးလား (is_in_stock) ဆိုတဲ့ အခြေအနေတွေကို မှတ်သားဖို့သုံးသည်။
+                    </div>
+
+                    <div class="code-block">
+is_logged_in = <span class="keyword">True</span>
+is_premium_user = <span class="keyword">False</span>
+
+<span class="keyword">if</span> is_logged_in:
+    <span class="keyword">print</span>(<span class="string">"Welcome back, User!"</span>)
+<span class="keyword">else</span>:
+    <span class="keyword">print</span>(<span class="string">"Please log in."</span>)
+
+<span class="keyword">print</span>(<span class="keyword">type</span>(is_premium_user))  <span class="comment"># &lt;class 'bool'&gt;</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="diagram" class="section">
+                <h2>📊 Data Types များကို မှတ်မိလွယ်စေမည့် ပုံကြမ်း</h2>
+                
+                <div class="diagram">
+                  ┌────────────────┐
+                  │ Data (အချက်အလက်) │
+                  └───────┬────────┘
+                          │
+      ┌───────────────────┴───────────────────────┐
+      │                   │                       │
+┌─────┴─────┐      ┌──────┴──────┐         ┌──────┴──────┐
+│ Text Type │      │ Numeric Types │         │ Boolean Type│
+└─────┬─────┘      └──────┬──────┘         └──────┬──────┘
+      │                   │                       │
+      │             ┌─────┴─────┐                 │
+    ┌─┴─┐           │           │               ┌─┴──┐
+   ┌┴───┴┐         ┌┴───┴┐      ┌┴───┴┐         ┌┴────┴┐
+   │ str │         │ int │      │ float │         │ bool │
+   └─────┘         └─────┘      └───────┘         └──────┘
+      │                   │           │               │
+"Hello"          100           99.9          True/False
+"Aung Aung"        -50           -0.123
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>🎯 နိဂုံးချုပ်</h2>
+                <div class="key-points">
+                    <p><strong>Data Types များကို နားလည်ခြင်းသည်</strong> Python Programming ၏ အခြေခံအုတ်မြစ်ဖြစ်သည်။ Variable တစ်ခုအတွင်း မည်သည့်အမျိုးအစား အချက်အလက်ကို သိမ်းဆည်းနေသည်ကို သိရှိခြင်းဖြင့် သင့်တော်သော လုပ်ဆောင်ချက်များကို ပြုလုပ်နိုင်မည်ဖြစ်သည်။</p>
+                    
+                    <ul>
+                        <li><strong>str</strong> - စာသားအမျိုးအစားများအတွက်</li>
+                        <li><strong>int</strong> - ကိန်းပြည့်အမျိုးအစားများအတွက်</li>
+                        <li><strong>float</strong> - ဒဿမကိန်းအမျိုးအစားများအတွက်</li>
+                        <li><strong>bool</strong> - အမှန်/အမှား ဆုံးဖြတ်ချက်များအတွက်</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <div class="footer">
+            <p>🐍 Python Data Types Tutorial | မြန်မာလို သင်ခန်းစာ</p>
+            <p>Happy Coding! 💻✨</p>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('.nav-menu a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections and cards
+        document.querySelectorAll('.section, .datatype-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Code syntax highlighting effect
+        document.querySelectorAll('.code-block').forEach(block => {
+            block.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.02)';
+            });
+            
+            block.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
